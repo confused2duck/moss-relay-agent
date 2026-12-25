@@ -1,0 +1,11 @@
+flowchart TD
+    A[Case input] --> B[Load persisted stage]
+    B --> C[Choose next unfinished stage]
+    C --> D[Moss Inference stream]
+    D --> E{Valid response?}
+    E -->|No| F[Retain checkpoint and pause]
+    F --> B
+    E -->|Yes| G[Commit result to SQLite]
+    G --> H{All stages complete?}
+    H -->|No| C
+    H -->|Yes| I[Human review of internal handoff]
